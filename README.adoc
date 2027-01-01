@@ -21,12 +21,16 @@ containing static fonts only:
 * https://github.com/adobe-fonts/source-han-sans[Adobe Source Han Sans] as
   per-weight TTCs (TrueType conversions with the legacy family names, since
   FOP cannot use the variable fonts Adobe ships at current versions)
+* https://github.com/adobe-fonts/source-han-serif[Adobe Source Han Serif] as
+  per-weight TTCs (TrueType conversions with the legacy family names, from the
+  same Pal3love release as Source Han Sans)
 
 Each font file keeps the family name of the release it was built from; the
 file names in the package follow the v1.0 contract
 (`SourceSansPro-*.ttf`, `SourceSerifPro-*.ttf`, `SourceCodePro-*.ttf`,
-`SourceHanSans-{weight}.ttc`), so consumers (fontist formulas, mn2pdf
-manifests) can move between v1.0 and v1.4+ without changes.
+`SourceHanSans-{weight}.ttc`, `SourceHanSerif-{weight}.ttc`), so consumers
+(fontist formulas, mn2pdf manifests) can move between v1.0 and v1.4+ without
+changes.
 
 == Package-to-font-version provenance
 
@@ -164,7 +168,7 @@ which cannot render variable fonts and resolves the legacy family names):
 |Adobe `2.042R` TTF zip
 
 .4+|v1.5
-pending tag
+2026-11-13
 .4+|yes — publication-gated (below)
 |Source Han Sans
 |`SourceHanSans-{weight}.ttc`
@@ -189,15 +193,43 @@ family is not a canonical Source family
 |`SourceCodePro-*.ttf`
 |2.042R
 |as v1.4
+
+.5+|v1.6
+pending tag
+.5+|yes — publication-gated (below)
+|Source Han Sans
+|`SourceHanSans-{weight}.ttc`
+|2.005
+|as v1.5
+
+|Source Han Serif
+|`SourceHanSerif-{weight}.ttc`
+|2.003
+|https://github.com/Pal3love/Source-Han-TrueType/releases/tag/2.005-2.003-1.002-R[TrueType conversion, 2.005-2.003-1.002-R]
+
+|Source Sans Pro
+|`SourceSansPro-*.ttf`
+|3.006R
+|as v1.4
+
+|Source Serif Pro
+|`SourceSerifPro-*.ttf`
+|3.001R
+|as v1.4
+
+|Source Code Pro
+|`SourceCodePro-*.ttf`
+|2.042R
+|as v1.4
 |===
 
 Adobe does not publish static TrueType builds of current Source Han Sans
-under the legacy names — the 2.005R assets are variable fonts and CFF
-OTFs — so the TrueType conversion is the only source that satisfies both
-the format FOP renders and the names metanorma references. The Latin
-fonts remain at the last legacy-named releases for the same reason;
-beyond them, Adobe renames the family, which is a fleet-wide breaking
-change for metanorma.
+or Source Han Serif under the legacy names — the 2.005R/2.003R assets
+are variable fonts and CFF OTFs — so the TrueType conversion is the only
+source that satisfies both the format FOP renders and the names
+metanorma references. The Latin fonts remain at the last legacy-named
+releases for the same reason; beyond them, Adobe renames the family,
+which is a fleet-wide breaking change for metanorma.
 
 === Font versions
 
@@ -212,9 +244,10 @@ Every push and pull request runs `make test`
   font as its default instance only, so all weights would come out wrong,
 * or its filename trips mn2pdf's variable-font refusal heuristic
   (`variablefont`/`wght`),
-* or a required legacy family ("Source Han Sans", "Source Sans Pro",
-  "Source Serif Pro", "Source Code Pro", and the Han Sans region
-  variants) is missing or lacks Regular/Bold styles,
+* or a required legacy family ("Source Han Sans", "Source Han Serif",
+  "Source Sans Pro", "Source Serif Pro", "Source Code Pro", and the Han
+  Sans / Han Serif region variants) is missing or lacks Regular/Bold
+  styles,
 * or the OFL license text for a required family is absent from the
   package (OFL-1.1 requires it to accompany any redistribution).
 
@@ -237,6 +270,13 @@ Name.
 |Source Han Sans (TrueType conversion)
 |2.005
 |© 2014–2025 Adobe, with Reserved Font Name 'Source'; the conversion is
+distributed by https://github.com/Pal3love/Source-Han-TrueType[Pal3love]
+under the same OFL-1.1
+|OFL-1.1-RFN
+
+|Source Han Serif (TrueType conversion)
+|2.003
+|© 2017–2024 Adobe, with Reserved Font Name 'Source'; the conversion is
 distributed by https://github.com/Pal3love/Source-Han-TrueType[Pal3love]
 under the same OFL-1.1
 |OFL-1.1-RFN

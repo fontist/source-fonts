@@ -1,5 +1,33 @@
 == CHANGELOG
 
+=== v1.6
+
+Added font:
+
+* https://github.com/adobe-fonts/source-han-serif[Adobe Source Han Serif (2.003)] as per-weight TrueType TTCs from the https://github.com/Pal3love/Source-Han-TrueType/releases/tag/2.005-2.003-1.002-R[Pal3love 2.005-2.003-1.002-R conversion]
+
+Other fonts unchanged from v1.5: Source Han Sans 2.005, Source Sans Pro 3.006R, Source Serif Pro 3.001R, Source Code Pro 2.042R.
+
+=== v1.5
+
+* Repaired the misnamed Hong Kong ExtraLight face in `SourceHanSans-ExtraLight.ttc`
+  (`SourceHanSansHC` → `Source Han Sans HC ExtraLight`).
+* The mn2pdf compatibility gate now rejects any face whose family name is not a canonical Source family.
+
+=== v1.4
+
+Static TrueType package for the metanorma PDF pipeline (mn2pdf / Apache FOP):
+
+* https://github.com/adobe-fonts/source-han-sans[Adobe Source Han Sans (2.005)] as per-weight TrueType TTCs (Pal3love conversion)
+* https://github.com/adobe-fonts/source-sans[Adobe Source Sans Pro (3.006R)]
+* https://github.com/adobe-fonts/source-serif[Adobe Source Serif Pro (3.001R)]
+* https://github.com/adobe-fonts/source-code-pro[Adobe Source Code Pro (2.042R)]
+* Added the mn2pdf compatibility gate and OFL license texts in the package.
+
+=== v1.3
+
+Variable-font and renamed-family release (not compatible with metanorma PDF renders; reverted).
+
 === v1.2
 
 Package split into two: `source-fonts-latn.zip` (Latin fonts) and

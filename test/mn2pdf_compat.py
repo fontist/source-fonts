@@ -27,12 +27,18 @@ import zipfile
 REQUIRED_FAMILIES = {
     # metanorma flavor stylesheets (cc/csa/iho/ribose/...) and the ISO
     # sample renders hardcode these names; SC/TC/K/HC ride along in the
-    # Han Sans TTCs and are pinned so a repack cannot silently drop them.
+    # Han Sans and Han Serif TTCs and are pinned so a repack cannot
+    # silently drop them.
     "Source Han Sans",
     "Source Han Sans SC",
     "Source Han Sans TC",
     "Source Han Sans K",
     "Source Han Sans HC",
+    "Source Han Serif",
+    "Source Han Serif SC",
+    "Source Han Serif TC",
+    "Source Han Serif K",
+    "Source Han Serif HC",
     "Source Sans Pro",
     "Source Serif Pro",
     "Source Code Pro",
@@ -45,6 +51,7 @@ REQUIRED_STYLES = {"Regular", "Bold"}
 # next to the fonts (see the Makefile's LICENSES targets).
 REQUIRED_LICENSES = {
     "fonts/LICENSE-SourceHanSans.txt": "Source Han Sans",
+    "fonts/LICENSE-SourceHanSerif.txt": "Source Han Serif",
     "fonts/LICENSE-SourceSansPro.txt": "Source Sans Pro",
     "fonts/LICENSE-SourceSerifPro.txt": "Source Serif Pro",
     "fonts/LICENSE-SourceCodePro.txt": "Source Code Pro",
