@@ -9,7 +9,8 @@ PATHSEP := $(strip $(PATHSEP2))
 # v1.4 contract: single fonts/ flat layout (v1.0), all fonts static.
 # TrueType outlines only — Apache FOP (mn2pdf's PDF engine) cannot use
 # variable fonts, and the metanorma flavor stylesheets hardcode the
-# legacy family names (Source Sans Pro / Source Serif Pro / Source Han Sans).
+# legacy family names (Source Sans Pro / Source Serif Pro / Source Han
+# Sans / Source Han Serif).
 # Latin pins the last legacy-named Adobe builds (3.006R / 3.001R); Code Pro
 # never renamed, so it tracks the current static release.
 
@@ -60,12 +61,20 @@ CJK := \
 	SourceHanSans-Light.ttc \
 	SourceHanSans-Medium.ttc \
 	SourceHanSans-Normal.ttc \
-	SourceHanSans-Regular.ttc
+	SourceHanSans-Regular.ttc \
+	SourceHanSerif-Bold.ttc \
+	SourceHanSerif-ExtraLight.ttc \
+	SourceHanSerif-Heavy.ttc \
+	SourceHanSerif-Light.ttc \
+	SourceHanSerif-Medium.ttc \
+	SourceHanSerif-Regular.ttc \
+	SourceHanSerif-SemiBold.ttc
 
 # License texts ship inside the package: OFL-1.1 requires the license
 # and copyright notice to accompany any redistribution.
 LICENSES := \
 	fonts/LICENSE-SourceHanSans.txt \
+	fonts/LICENSE-SourceHanSerif.txt \
 	fonts/LICENSE-SourceSansPro.txt \
 	fonts/LICENSE-SourceSerifPro.txt \
 	fonts/LICENSE-SourceCodePro.txt
@@ -111,6 +120,9 @@ fonts/SourceHanSans-ExtraLight.ttc: .archive/source-han-sans-ttf.zip | fonts
 	unzip -o -j $< '$(notdir $@)' -d fonts ; \
 	python3 test/repair_hc_extralight.py fonts/SourceHanSans-ExtraLight.ttc
 
+fonts/SourceHanSerif-%.ttc: .archive/source-han-serif-ttf.zip | fonts
+	unzip -o -j $< '$(notdir $@)' -d fonts
+
 fonts/LICENSE-SourceSansPro.txt: .archive/source-sans-pro.zip | fonts tmp
 	unzip -o -j $< '*LICENSE.md' -d tmp/sanspro ; \
 	cp tmp/sanspro/LICENSE.md $@
@@ -124,6 +136,9 @@ fonts/LICENSE-SourceSerifPro.txt: .archive/source-serif-pro.zip | fonts tmp
 fonts/LICENSE-SourceHanSans.txt: | fonts
 	curl -ssL -o $@ https://github.com/Pal3love/Source-Han-TrueType/raw/main/LICENSE.txt
 
+fonts/LICENSE-SourceHanSerif.txt: | fonts
+	curl -ssL -o $@ https://github.com/Pal3love/Source-Han-TrueType/raw/main/LICENSE.txt
+
 fonts/LICENSE-SourceCodePro.txt: | fonts
 	curl -ssL -o $@ https://github.com/adobe-fonts/source-code-pro/raw/2.042R-u%2F1.062R-i%2F1.026R-vf/LICENSE.md
 
@@ -133,12 +148,16 @@ fonts/LICENSE-SourceCodePro.txt: | fonts
 tmp:
 	mkdir -p $@
 
-# TrueType conversions of Source Han Sans 2.005 (TrueType outlines, legacy
-# family names, per-weight TTCs — the shape v1.0 shipped). Adobe's own
-# 2.005R assets are variable-font or CFF-only; FOP renders the TrueType
-# TTCs that every metanorma render since v1.0 has been built on.
+# TrueType conversions of Source Han Sans 2.005 and Source Han Serif 2.003
+# (TrueType outlines, legacy family names, per-weight TTCs — the shape v1.0
+# shipped). Adobe's own 2.005R/2.003R assets are variable-font or CFF-only;
+# FOP renders the TrueType TTCs that every metanorma render since v1.0 has
+# been built on. The same Pal3love release carries both.
 .archive/source-han-sans-ttf.zip: | .archive
 	curl -ssL -o $@ https://github.com/Pal3love/Source-Han-TrueType/releases/download/2.005-2.003-1.002-R/SourceHanSans.zip
+
+.archive/source-han-serif-ttf.zip: | .archive
+	curl -ssL -o $@ https://github.com/Pal3love/Source-Han-TrueType/releases/download/2.005-2.003-1.002-R/SourceHanSerif.zip
 
 # Last "Source Sans Pro"-named release (the family was renamed to
 # "Source Sans 3" in later releases, which metanorma stylesheets do not

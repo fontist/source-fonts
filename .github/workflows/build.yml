@@ -60,7 +60,7 @@ jobs:
           unzip -q source-fonts.zip -d .
           /tmp/fop-2.9/fop/fop -c test/fop.xconf -fo test/render.fo -pdf out.pdf
           test -s out.pdf
-          for name in SourceHanSans SourceSansPro SourceSerifPro SourceCodePro; do
+          for name in SourceHanSans SourceHanSerif SourceSansPro SourceSerifPro SourceCodePro; do
             grep -aq "$name" out.pdf || { echo "PDF does not embed $name"; exit 1; }
           done
 
